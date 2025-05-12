@@ -22,4 +22,4 @@ class Inventario:
             elif self.objetos[objeto] > 0:
                 print("Has usado un objeto, te quedan " + str(self.objetos[objeto]))
         else:
-            print("EL inventario esta vacio")
+            print("No tienes el objeto '{objeto}' en tu inventario")

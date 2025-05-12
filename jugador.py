@@ -1,0 +1,18 @@
+class Jugador:
+    def __init__(self, nombre):
+        self.nombre = nombre
+        self.lista_digipymon = []
+        self.cantidad_digipymon = 0
+        self.digicoins = 10
+
+    def añadir_digipymon(self, digipymon):
+        self.lista_digipymon.append(digipymon)
+        self.cantidad_digipymon += 1
+
+    def consultar_digipymon(self):
+        print("Tus Digipymon: ")
+        for digipymon in self.lista_digipymon:
+            print(digipymon)
+
+    def consultar_digicoins(self):
+        print("Tienes ", self.digicoins, " digicoins")
