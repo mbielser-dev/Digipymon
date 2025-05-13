@@ -6,6 +6,8 @@ from jugador import Jugador
 from inventario import Inventario
 #Version preAlfa 0.20
 #Clase main
+jugador = Jugador()
+inventario = Inventario()
 #Funcion para generar digipymons aleatorios   
 def generar_digipymon_aletorio():
     lista_nombre = ListaNombres()
@@ -35,16 +37,15 @@ def menu():
 
 
 #Funcion buscar_digipymon
-def buscar_digipymon(jugador, inventario):
-    jugador = Jugador()
-    inventario = Inventario()
-    if jugador.consultar_digipymon >= 6:
+def buscar_digipymon(jugador: Jugador, inventario: Inventario):
+    if jugador.consultar_digipymon > 6:
         print("Espacio insuficiente")
         return
     digipymon_aleatorio = generar_digipymon_aletorio()
     print(f"Has encontrado un {digipymon_aleatorio.nombre}")
     probabilidad_de_captura = 100 - (digipymon_aleatorio.nivel * 10)
     print(f"La probabilidad de captura de este digipymon es del {probabilidad_de_captura}%")
+    
     salir = False
     while (salir == False):
         capturar_digipymon = int(input("Pulsa 1 para intentar capturarlo. Pulsa 2 para huir"))
@@ -53,7 +54,8 @@ def buscar_digipymon(jugador, inventario):
                 inventario.usar_objeto("Digipyball")
                 if random.randint(1, 100) <= probabilidad_de_captura:
                     print(f"Has capturado a {digipymon_aleatorio.nombre}")
-                    Jugador .añadir_digipymon(digipymon_aleatorio)
+                    jugador.añadir_digipymon(digipymon_aleatorio.nombre)
+                    salir = True
                 else:
                     print(f"No has conseguido capturar a {digipymon_aleatorio.nombre}")
             else:
