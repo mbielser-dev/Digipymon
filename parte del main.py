@@ -1,7 +1,7 @@
-def consultar_digipymon(jugador):
+def consultar_digipymon(Jugador):
 
-    def consultar_digipymon(jugador):
-        if jugador.lista_digipymon:  
+    def consultar_digipymon(Jugador):
+        if Jugador.lista_digipymon:  
             print("\nTus Digipymons:")
             for digipymon in jugador.lista_digipymon:
                 print(digipymon)
