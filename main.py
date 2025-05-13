@@ -6,7 +6,7 @@ from jugador import Jugador
 from inventario import Inventario
 #Version preAlfa 0.20
 #Clase main
-jugador = Jugador()
+jugador = Jugador("Manuel")
 inventario = Inventario()
 #Funcion para generar digipymons aleatorios   
 def generar_digipymon_aletorio():
@@ -35,7 +35,7 @@ def menu():
         print("Pulsa 7 para salir del juego")
 """
 
-
+"""
 #Funcion buscar_digipymon
 def buscar_digipymon(jugador: Jugador, inventario: Inventario):
     if jugador.consultar_digipymon > 6:
@@ -65,10 +65,10 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
             salir = True
         else:
             print("Indica una opción válida")
-buscar = buscar_digipymon()
+buscar = buscar_digipymon(jugador, inventario)
 print(buscar)
 
-
+"""
 
 
 
