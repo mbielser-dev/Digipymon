@@ -17,6 +17,3 @@ class ListaNombres:
     def obtener_nombre_entrenador(self):
         nombre_entrenador = random.choice(self.lista_nombres_entrenadores)
         return nombre_entrenador
-
-    nombre_aleatorio = obtener_nombre_digipymon()
-    print("Nombre aleatorio obtenido:", nombre_aleatorio)
