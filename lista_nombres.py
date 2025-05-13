@@ -1,5 +1,5 @@
 import random
-class listaNombres:
+class ListaNombres:
     def __init__(self):
         self.lista_nombres_digipymon = ["Pikablaze", "Charflare", "Squirtbolt", "Bulbasurge", "Vaporeonix",
     "Electrike", "Zubatron", "Geodudeon", "Pidgeotox", "Machox",
@@ -10,12 +10,12 @@ class listaNombres:
     "Lucía", "Martín", "Pablo", "Ana", "Cristina", "José", "Raúl"
 ]
     
-    def obtener_nombre_digipymon(lista_nombres_digipymon):
-        nombre_digipymon = random.choice(lista_nombres_digipymon)
+    def obtener_nombre_digipymon(self):
+        nombre_digipymon = random.choice(self.lista_nombres_digipymon)
         return nombre_digipymon
     
-    def obtener_nombre_entrenador(lista_nombres_entrenadores):
-        nombre_entrenador = random.choice(lista_nombres_entrenadores)
+    def obtener_nombre_entrenador(self):
+        nombre_entrenador = random.choice(self.lista_nombres_entrenadores)
         return nombre_entrenador
 
     nombre_aleatorio = obtener_nombre_digipymon()

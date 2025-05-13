@@ -18,8 +18,8 @@ class Inventario:
             self.objetos[objeto] -= 1
             if self.objetos [objeto] == 0:
                 del self.objetos[objeto]
-                print("Has usado un objeto y ha sido eliminado del inventario")
+                print(f"Has usado un objeto y ha sido eliminado del inventario")
             elif self.objetos[objeto] > 0:
-                print("Has usado un objeto, te quedan " + str(self.objetos[objeto]))
+                print(f"Has usado un objeto, te quedan {self.objetos[objeto]}")
         else:
-            print("No tienes el objeto '{objeto}' en tu inventario")
+            print(f"No tienes el objeto '{objeto}' en tu inventario")
