@@ -15,7 +15,7 @@ print("Bienvenido a este maravilloso juego " + str(nombre))
 print("Lore... si o no")
 
 #Funcion para consultar tus digipymons
-    def consultar_digipymon(Jugador):
+def consultar_digipymon(Jugador):
         if Jugador.lista_digipymon:  
             print("\nTus Digipymons:")
             for digipymon in jugador.lista_digipymon:
@@ -46,6 +46,12 @@ def generar_digipymon_aletorio():
     return digipymon_aleatorio
 generar = generar_digipymon_aletorio()
 print(generar)
+
+#Funcion que te genera un combate jugador vs enemigo (en proceso)
+def combate(jugador, enemigo):
+    # Generamos un nombre aleatorio para el enemigo
+    nombre_enemigo = ListaNombres().obtener_nombre_entrenador()
+    print("\nHa empezado un combate contra" + {nombre_enemigo})
 
 
 #Función menú que imprime el juego(funciona)
