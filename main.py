@@ -93,22 +93,38 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
         else:
             print("Indica una opción válida")
 
-"""
-#Funcion donde empieza un combate
-def combate():
-    enemigo = ListaNombres.obtener_nombre_entrenador()
-    print("Vas a enfrentarte a: " + str(enemigo))
-    if enemigo 
-"""
-#Funcion que te genera un combate jugador vs enemigo (en proceso)
+
+# Función que genera un combate jugador vs enemigo
 def combate(jugador, enemigo):
-#Generamos un nombre aleatorio para el enemigo
+    # Generamos un nombre aleatorio para el enemigo
     nombre_enemigo = ListaNombres().obtener_nombre_entrenador()
-    print("\nHa empezado un combate contra" + {nombre_enemigo})
-#Se mira cuantos digipymons tiene el jugador y se generan los digipymons del enemigo
+    enemigo.nombre = nombre_enemigo
+    print("\nHa empezado un combate contra " + nombre_enemigo)
+
+    # Se generan los Digipymons del enemigo según la cantidad del jugador
     for _ in range(jugador.cantidad_digipymon):
-            digipymon_aleatorio = generar_digipymon_aletorio()
-            enemigo.añadir_digipymon(digipymon_aleatorio)
+        digipymon_aleatorio = generar_digipymon_aletorio()
+        enemigo.añadir_digipymon(digipymon_aleatorio)
+
+    # Combate uno a uno entre los Digipymons del jugador y del enemigo
+    for orden_combate in range(jugador.cantidad_digipymon):
+        digipymon_jugador = jugador.lista_digipymon[orden_combate]
+        digipymon_rival = enemigo.lista_digipymon[orden_combate]
+
+        print(f"\n¡Combate entre {digipymon_jugador.nombre} y {digipymon_rival.nombre}!")
+
+        # Decidir el resultado del combate
+        if digipymon_jugador.ataque > digipymon_rival.vida:
+            print(f"Has ganado el combate contra {digipymon_rival.nombre}")
+        elif digipymon_rival.ataque > digipymon_jugador.vida:
+            print(f"Has perdido el combate contra {digipymon_rival.nombre}")
+        elif digipymon_jugador.ataque > digipymon_rival.ataque:
+            print(f"Has ganado el combate contra {digipymon_rival.nombre}")
+        else:
+            print(f"Has perdido el combate contra {digipymon_rival.nombre}")
+
+    print("\nEl combate ha terminado")
+
 
 #Funcion tienda ()
 def digishop(jugador : Jugador, inventario : Inventario):
