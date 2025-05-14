@@ -14,7 +14,26 @@ inventario = Inventario()
 print("Bienvenido a este maravilloso juego " + str(nombre))
 print("Lore... si o no")
 
+def consultar_digipymon(Jugador):
 
+#Funcion para consultar tus digipymons
+    def consultar_digipymon(Jugador):
+        if Jugador.lista_digipymon:  
+            print("\nTus Digipymons:")
+            for digipymon in jugador.lista_digipymon:
+                print(digipymon)
+        else:
+            print("\nAún no tienes Digipymons.")
+
+#Funcion para consultar inventario
+def consultar_inventario(inventario):
+    def consultar_inventario(inventario):
+        if inventario.objetos:  
+            print("\nTu inventario:")
+            for nombre, cantidad in inventario.objetos.items():
+                print(f"{nombre}: {cantidad}")
+        else:
+            print("\nTu inventario está vacío.")
 #Funcion para generar digipymons aleatorios (funciona)
 def generar_digipymon_aletorio():
     lista_nombre = ListaNombres()
