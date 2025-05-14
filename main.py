@@ -13,28 +13,8 @@ jugador = Jugador(nombre)
 inventario = Inventario()
 print("Bienvenido a este maravilloso juego " + str(nombre))
 print("Lore... si o no")
-
-
-#Funcion para consultar tus digipymons
-def consultar_digipymon(Jugador):
-        if Jugador.lista_digipymon:  
-            print("\nTus Digipymons:")
-            for digipymon in jugador.lista_digipymon:
-                print(digipymon)
-        else:
-            print("\nAún no tienes Digipymons.")
-
 print("Este va a ser tu compañero en esta aventura")
 
-#Funcion para consultar inventario
-def consultar_inventario(inventario):
-    def consultar_inventario(inventario):
-        if inventario.objetos:  
-            print("\nTu inventario:")
-            for nombre, cantidad in inventario.objetos.items():
-                print(f"{nombre}: {cantidad}")
-        else:
-            print("\nTu inventario está vacío.")
 #Funcion para generar digipymons aleatorios (funciona)
 def generar_digipymon_aletorio():
     lista_nombre = ListaNombres()
@@ -151,7 +131,59 @@ def digishop(jugador : Jugador, inventario : Inventario):
         else:
             print("No tienes un duro o no has introducido una opcion correcta")
 
+#Funcion de usar objeto
+def usar_objeto(jugador: Jugador, inventario: Inventario):
+    if not inventario.objetos:
+        print("Tu inventario está vacío")
+        return
+    
+    consultar_inventario(inventario)
+    usar_item = input("Que objeto quieres usar? ").strip()
+    if usar_item not in inventario.objetos:
+        print("Este objeto no está en tu inventario")
+        return
+    
+    if usar_item in ["Digipyball", "Super_digipyball"]:
+        print("No puedes usar una digipyball")
+        return
+    
+    consultar_digipymon(jugador)
+    usar_digipymon = str(input("Elige un digipymon para asignarle un objeto ")).strip()
+    seleccionar_digipymon = next((digipymon for digipymon in jugador.lista_digipymon if digipymon.nombre == usar_digipymon), None)
+    if not seleccionar_digipymon:
+        print("No tienes ningun digipymon para poder usar un objeto en el")
+        return
+    digipymon = Digipymon()
+    if usar_item == "Pocion de vida":
+        seleccionar_digipymon(digipymon.vida) += 5
+        print(f"Has usado una pocion en {seleccionar_digipymon(digipymon.nombre)}. Vida actual: {seleccionar_digipymon(digipymon.vida)}")
+    elif usar_item == "Anabolizante":
+        seleccionar_digipymon(digipymon.ataque) += 5
+        print(f"Has usado un anabolizante en {seleccionar_digipymon(digipymon.nombre)}. Daño de ataque: {seleccionar_digipymon(digipymon.ataque)}")
+    elif usar_item == "Semilla del ermitaño":
+        seleccionar_digipymon(digipymon.vida) += 1
 
+    
+
+
+#Funcion para consultar tus digipymons
+def consultar_digipymon(jugador: Jugador):
+        if jugador.lista_digipymon:  
+            print("\nTus Digipymons:")
+            for digipymon in jugador.lista_digipymon:
+                print(digipymon)
+        else:
+            print("\nAún no tienes Digipymons.")
+
+
+#Funcion para consultar inventario
+def consultar_inventario(inventario: Inventario):
+        if inventario.objetos:
+            print("\nTu inventario:")
+            for nombre, cantidad in inventario.objetos.items():
+                print(f"{nombre}: {cantidad}")
+        else:
+            print("\nTu inventario está vacío.")
 #Empieza el bucle del juego
 salir_bucle = False
 while(salir_bucle == False):
