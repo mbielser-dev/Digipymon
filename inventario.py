@@ -11,7 +11,7 @@ class Inventario:
 
         Inicializa el inventario como un diccionario vacío.
         """
-        self.objetos = {}
+        self.objetos = {"Digipyball": 1}
 
     def añadir_objeto(self, nombre, cantidad):
         """
@@ -36,7 +36,7 @@ class Inventario:
             self.objetos[objeto] -= 1
             if self.objetos[objeto] == 0:
                 del self.objetos[objeto]
-                print("Has usado un objeto y ha sido eliminado del inventario")
+                print(f"Has usado un {objeto} y ha sido eliminado del inventario")
             elif self.objetos[objeto] > 0:
                 print("Has usado un objeto, te quedan " + str(self.objetos[objeto]))
         else:
