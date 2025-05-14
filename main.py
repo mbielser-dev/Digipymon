@@ -96,24 +96,13 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
 
 # Función que genera un combate jugador vs enemigo
 def combate(jugador, enemigo):
-    # Generamos un nombre aleatorio para el enemigo
+# Generamos un nombre aleatorio para el enemigo
     nombre_enemigo = ListaNombres().obtener_nombre_entrenador()
     enemigo.nombre = nombre_enemigo
     print("\nHa empezado un combate contra " + nombre_enemigo)
-
-# Se generan los Digipymons del enemigo según la cantidad del jugador
-    for _ in range(jugador.cantidad_digipymon):
-        digipymon_aleatorio = generar_digipymon_aletorio()
-        enemigo.añadir_digipymon(digipymon_aleatorio)
-
-    salir = True
-
-# Combate uno a uno entre los Digipymons del jugador y del enemigo
-    for orden_combate in range(jugador.cantidad_digipymon):
-        digipymon_jugador = jugador.lista_digipymon[orden_combate]
-        digipymon_rival = enemigo.lista_digipymon[orden_combate]
-   
     print(f"\nCombate contra {digipymon_rival.nombre}")
+    salir = True
+    
     while salir:
         opcion = input("¿Quieres 'pelear' o 'huir'? Escribe tu elección: ")
 
@@ -127,7 +116,20 @@ def combate(jugador, enemigo):
             print("Opción no válida. Por favor, escribe 'pelear' o 'huir'.")
 
 
-        print(f"\n¡Combate entre {digipymon_jugador.nombre} y {digipymon_rival.nombre}!")
+# Se generan los Digipymons del enemigo según la cantidad del jugador
+    for _ in range(jugador.cantidad_digipymon):
+        digipymon_aleatorio = generar_digipymon_aletorio()
+        enemigo.añadir_digipymon(digipymon_aleatorio)
+
+    
+
+# Combate uno a uno entre los Digipymons del jugador y del enemigo
+    for orden_combate in range(jugador.cantidad_digipymon):
+        digipymon_jugador = jugador.lista_digipymon[orden_combate]
+        digipymon_rival = enemigo.lista_digipymon[orden_combate]
+   
+
+        print(f"\Empieza el combate contra {digipymon_rival.nombre}")
 
         # Decidir el resultado del combate
         if digipymon_jugador.ataque > digipymon_rival.vida:
