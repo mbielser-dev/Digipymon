@@ -14,8 +14,6 @@ inventario = Inventario()
 print("Bienvenido a este maravilloso juego " + str(nombre))
 print("Lore... si o no")
 
-def consultar_digipymon(Jugador):
-
 #Funcion para consultar tus digipymons
     def consultar_digipymon(Jugador):
         if Jugador.lista_digipymon:  
