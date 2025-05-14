@@ -47,11 +47,7 @@ def generar_digipymon_aletorio():
 generar = generar_digipymon_aletorio()
 print(generar)
 
-#Funcion que te genera un combate jugador vs enemigo (en proceso)
-def combate(jugador, enemigo):
-    # Generamos un nombre aleatorio para el enemigo
-    nombre_enemigo = ListaNombres().obtener_nombre_entrenador()
-    print("\nHa empezado un combate contra" + {nombre_enemigo})
+
 
 
 #Función menú que imprime el juego(funciona)
@@ -104,7 +100,15 @@ def combate():
     print("Vas a enfrentarte a: " + str(enemigo))
     if enemigo 
 """
-
+#Funcion que te genera un combate jugador vs enemigo (en proceso)
+def combate(jugador, enemigo):
+#Generamos un nombre aleatorio para el enemigo
+    nombre_enemigo = ListaNombres().obtener_nombre_entrenador()
+    print("\nHa empezado un combate contra" + {nombre_enemigo})
+#Se mira cuantos digipymons tiene el jugador y se generan los digipymons del enemigo
+    for _ in range(jugador.cantidad_digipymon):
+            digipymon_aleatorio = generar_digipymon_aletorio()
+            enemigo.añadir_digipymon(digipymon_aleatorio)
 
 #Funcion tienda ()
 def digishop(jugador : Jugador, inventario : Inventario):
