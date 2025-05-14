@@ -13,19 +13,18 @@ jugador = Jugador(nombre)
 inventario = Inventario()
 print("Bienvenido a este maravilloso juego " + str(nombre))
 print("Lore... si o no")
-<<<<<<< Updated upstream
+
 
 #Funcion para consultar tus digipymons
-    def consultar_digipymon(Jugador):
+def consultar_digipymon(Jugador):
         if Jugador.lista_digipymon:  
             print("\nTus Digipymons:")
             for digipymon in jugador.lista_digipymon:
                 print(digipymon)
         else:
             print("\nAún no tienes Digipymons.")
-=======
+
 print("Este va a ser tu compañero en esta aventura")
->>>>>>> Stashed changes
 
 #Funcion para consultar inventario
 def consultar_inventario(inventario):
@@ -160,6 +159,7 @@ while(salir_bucle == False):
     opcion = int(input("Elige una opción: "))
     if opcion == 1:
         buscar_digipymon(jugador, inventario)
+
     """
     if opcion == 2:
         #Funcion combate
