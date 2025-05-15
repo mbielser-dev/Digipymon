@@ -39,4 +39,3 @@ class Jugador:
         Muestra cuántos digicoins tiene el jugador.
         """
         print("Tienes ", self.digicoins, " digicoins")
-print("Actualizado")
