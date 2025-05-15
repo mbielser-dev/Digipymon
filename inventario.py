@@ -23,7 +23,7 @@ class Inventario:
         print("Añadiendo...")
         if nombre in self.objetos:
             self.objetos[nombre] += cantidad
-            print(f"Se ha añadido un {nombre + 1} a tu inventario")
+            print(f"Se ha añadido un {nombre} a tu inventario")
             print(f"Tienes {cantidad} en el inventario")
         else:
             self.objetos[nombre] = cantidad

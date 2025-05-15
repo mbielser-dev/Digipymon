@@ -38,4 +38,4 @@ class Jugador:
         """
         Muestra cuántos digicoins tiene el jugador.
         """
-        print("Tienes ", self.digicoins, " digicoins")
+        print("\t\t\t\tTienes ", self.digicoins, " digicoins")
