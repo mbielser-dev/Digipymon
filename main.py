@@ -106,7 +106,7 @@ def combate(jugador, enemigo):
  # Comprobamos si todos los digipymons del jugador están sin vida
     todos_sin_vida = all(digipymon.vida == 0 for digipymon in jugador.lista_digipymon)
     if todos_sin_vida:
-        print("Todos tus Digipymons están debilitados... No puedes combatir.")
+        print("Todos tus Digipymons están debilitados... No puedes combatir")
         time.sleep(2)
         return
     salir = True
@@ -116,14 +116,14 @@ def combate(jugador, enemigo):
 
         if opcion == "huir":
             jugador.digicoins = max(jugador.digicoins - 1, 0)
-            print("Has huido del combate. Pierdes 1 digicoin.")
+            print("Has huido del combate. Pierdes 1 digicoin")
             time.sleep(2)
             return
         elif opcion == "pelear":
             print("Empieza el combate")
             salir = False  # Salimos del bucle y continúa el combate
         else:
-            print("Opción no válida. Por favor, escribe 'pelear' o 'huir'.")
+            print("Opción no válida. Por favor, escribe 'pelear' o 'huir'")
 
 
 # Se generan los Digipymons del enemigo según la cantidad del jugador
@@ -147,7 +147,7 @@ def combate(jugador, enemigo):
         time.sleep(1)
 
         if digipymon_jugador.vida == 0:
-                print(f"{digipymon_jugador.nombre} no puede luchar... Tiene 0 de vida.")
+                print(f"{digipymon_jugador.nombre} no puede luchar... Tiene 0 de vida")
                 derrotas += 1
                 time.sleep(1)
 
@@ -157,7 +157,7 @@ def combate(jugador, enemigo):
                 digipymon_jugador.vida -= daño
                 if digipymon_jugador.vida < 0:
                     digipymon_jugador.vida = 0
-                print(f"¡Victoria! {digipymon_jugador.nombre} vence pero pierde {daño} de vida.")
+                print(f"¡Victoria! {digipymon_jugador.nombre} vence pero pierde {daño} de vida")
                 time.sleep(2)
 
         elif digipymon_rival.ataque >= digipymon_jugador.ataque:
@@ -166,20 +166,20 @@ def combate(jugador, enemigo):
                 digipymon_jugador.vida -= daño
                 if digipymon_jugador.vida < 0:
                     digipymon_jugador.vida = 0
-                print(f"{digipymon_jugador.nombre} ha sido derrotado y pierde {daño} de vida.")
+                print(f"{digipymon_jugador.nombre} ha sido derrotado y pierde {daño} de vida")
                 time.sleep(2)
 
     # Resultado final de la batalla
     if victorias > derrotas:
                 ganancia = victorias  # 1 digicoin por victoria
                 jugador.digicoins += ganancia
-                print(f"\n¡Has ganado la batalla! Obtienes {ganancia} digicoins.")
+                print(f"\n¡Has ganado la batalla! Obtienes {ganancia} digicoins")
     elif derrotas > victorias:
                 perdida = derrotas  # - 1 digicoin por derrota
                 jugador.digicoins = max(jugador.digicoins - perdida, 0)
-                print(f"\nHas perdido la batalla. Pierdes {perdida} digicoins.")
+                print(f"\nHas perdido la batalla. Pierdes {perdida} digicoins")
     else:
-                print("\nLa batalla terminó en empate. No ganas ni pierdes digicoins.")
+                print("\nLa batalla terminó en empate. No ganas ni pierdes digicoins")
 
 #Funcion tienda ()
 def digishop(jugador : Jugador, inventario : Inventario):
