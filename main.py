@@ -1,4 +1,5 @@
 import random
+import time
 from digipymon import Digipymon
 from lista_nombres import ListaNombres
 from enemigo import Enemigo
@@ -64,14 +65,92 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
         else:
             ("Indica una opcion valida")
 
-#Por hacer
-"""
-#Funcion donde empieza un combate
-def combate():
-    enemigo = ListaNombres.obtener_nombre_entrenador()
-    print("Vas a enfrentarte a: " + str(enemigo))
-    if enemigo 
-"""
+# Función que genera un combate jugador vs enemigo
+def combate(jugador, enemigo):
+# Generamos un nombre aleatorio para el enemigo
+    nombre_enemigo = ListaNombres().obtener_nombre_entrenador()
+    enemigo.nombre = nombre_enemigo
+    print("\nHa empezado un combate contra " + nombre_enemigo)
+    time.sleep(2)
+
+ # Comprobamos si todos los digipymons del jugador están sin vida
+    todos_sin_vida = all(digipymon.vida == 0 for digipymon in jugador.lista_digipymon)
+    if todos_sin_vida:
+        print("Todos tus Digipymons están debilitados... No puedes combatir")
+        time.sleep(2)
+        return
+    salir = True
+    
+    while salir:
+        opcion = input("¿Quieres 'pelear' o 'huir'? Escribe tu elección: ")
+
+        if opcion == "huir":
+            jugador.digicoins = max(jugador.digicoins - 1, 0)
+            print("Has huido del combate. Pierdes 1 digicoin")
+            time.sleep(2)
+            return
+        elif opcion == "pelear":
+            print("Empieza el combate")
+            salir = False  # Salimos del bucle y continúa el combate
+        else:
+            print("Opción no válida. Por favor, escribe 'pelear' o 'huir'")
+
+
+# Se generan los Digipymons del enemigo según la cantidad del jugador
+    for _ in range(jugador.cantidad_digipymon):
+        digipymon_aleatorio = generar_digipymon_aleatorio()
+        enemigo.añadir_digipymon(digipymon_aleatorio)
+
+    victorias = 0
+    derrotas = 0
+
+# Combate uno a uno entre los Digipymons del jugador y del enemigo
+    for orden_combate in range(jugador.cantidad_digipymon):
+        digipymon_jugador = jugador.lista_digipymon[orden_combate]
+        digipymon_rival = enemigo.lista_digipymon[orden_combate]
+
+        print(f"\nEl enemigo lanza a {digipymon_rival.nombre}")
+        time.sleep(2)
+
+       # Decidir el resultado del combate y mira si tu digipymon tiene o no vida
+        print(f"\n{digipymon_jugador.nombre} vs {digipymon_rival.nombre}")
+        time.sleep(1)
+
+        if digipymon_jugador.vida == 0:
+                print(f"{digipymon_jugador.nombre} no puede luchar... Tiene 0 de vida")
+                derrotas += 1
+                time.sleep(1)
+
+        elif digipymon_jugador.ataque > digipymon_rival.ataque:
+                victorias += 1
+                daño = digipymon_rival.ataque
+                digipymon_jugador.vida -= daño
+                if digipymon_jugador.vida < 0:
+                    digipymon_jugador.vida = 0
+                print(f"¡Victoria! {digipymon_jugador.nombre} vence pero pierde {daño} de vida")
+                time.sleep(2)
+
+        elif digipymon_rival.ataque >= digipymon_jugador.ataque:
+                derrotas += 1
+                daño = digipymon_rival.ataque - digipymon_jugador.ataque
+                digipymon_jugador.vida -= daño
+                if digipymon_jugador.vida < 0:
+                    digipymon_jugador.vida = 0
+                print(f"{digipymon_jugador.nombre} ha sido derrotado y pierde {daño} de vida")
+                time.sleep(2)
+
+    # Resultado final de la batalla
+    if victorias > derrotas:
+                ganancia = victorias  # 1 digicoin por victoria
+                jugador.digicoins += ganancia
+                print(f"\n¡Has ganado la batalla! Obtienes {ganancia} digicoins")
+    elif derrotas > victorias:
+                perdida = derrotas  # - 1 digicoin por derrota
+                jugador.digicoins = max(jugador.digicoins - perdida, 0)
+                print(f"\nHas perdido la batalla. Pierdes {perdida} digicoins")
+    else:
+                print("\nLa batalla terminó en empate. No ganas ni pierdes digicoins")
+
 
 
 #Funcion tienda para comprar cualquiero objeto si tienes dinero (funciona)
