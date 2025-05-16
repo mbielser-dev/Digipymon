@@ -6,7 +6,7 @@ from jugador import Jugador
 from inventario import Inventario
 #Version preAlfa 0.29
 #Funcion para generar digipymons aleatorios (funciona)
-def generar_digipymon_aletorio():
+def generar_digipymon_aleatorio():
     lista_nombre = ListaNombres()
     nombre = lista_nombre.obtener_nombre_digipymon()
     vida_aleatoria = random.randint(10, 20)
@@ -33,7 +33,7 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
         print("Espacio insuficiente")
         return None
     
-    digipymon = generar_digipymon_aletorio()
+    digipymon = generar_digipymon_aleatorio()
     print(f"Has encontrado un {digipymon.nombre}")
     probabilidad_de_captura = 100 - (digipymon.nivel * 10)
     print(f"La probabilidad de captura de este digipymon es del {probabilidad_de_captura}%")
@@ -196,7 +196,7 @@ def main():
     print("Bienvenido a este maravilloso juego " + str(nombre))
     print("Lore... si o no")
     print("Este va a ser tu compañero en esta aventura")
-    generar = generar_digipymon_aletorio()
+    generar = generar_digipymon_aleatorio()
     print(generar)
     #Empieza el bucle del juego
     salir_bucle = False
@@ -225,4 +225,3 @@ def main():
             salir_bucle = True
         else:
             print("Error, inserta una opción correcta")
-main()
