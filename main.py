@@ -1,4 +1,5 @@
 import random
+import time
 from digipymon import Digipymon
 from lista_nombres import ListaNombres
 from enemigo import Enemigo
@@ -33,7 +34,7 @@ def consultar_inventario(inventario):
         else:
             print("\nTu inventario está vacío.")
 #Funcion para generar digipymons aleatorios (funciona)
-def generar_digipymon_aletorio():
+def generar_digipymon_aleatorio():
     lista_nombre = ListaNombres()
     nombre = lista_nombre.obtener_nombre_digipymon()
     vida_aleatoria = random.randint(10, 20)
@@ -44,7 +45,7 @@ def generar_digipymon_aletorio():
     print("Este va a ser tu compañero en esta aventura")
     digipymon_aleatorio = Digipymon(nombre, vida_aleatoria, ataque_aleatorio, tipo_aleatorio, nivel_aleatorio)
     return digipymon_aleatorio
-generar = generar_digipymon_aletorio()
+generar = generar_digipymon_aleatorio()
 print(generar)
 
 
@@ -68,7 +69,7 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
     if jugador.cantidad_digipymon >= 6:
         print("Espacio insuficiente")
         return None
-    digipymon_aleatorio = generar_digipymon_aletorio()
+    digipymon_aleatorio = generar_digipymon_aleatorio()
     print(f"Has encontrado un {digipymon_aleatorio.nombre}")
     probabilidad_de_captura = 100 - (digipymon_aleatorio.nivel * 10)
     print(f"La probabilidad de captura de este digipymon es del {probabilidad_de_captura}%")
@@ -100,7 +101,8 @@ def combate(jugador, enemigo):
     nombre_enemigo = ListaNombres().obtener_nombre_entrenador()
     enemigo.nombre = nombre_enemigo
     print("\nHa empezado un combate contra " + nombre_enemigo)
-    print(f"\nCombate contra {digipymon_rival.nombre}")
+    time.sleep(2)
+
     salir = True
     
     while salir:
@@ -109,8 +111,10 @@ def combate(jugador, enemigo):
         if opcion == "huir":
             jugador.digicoins = max(jugador.digicoins - 1, 0)
             print("Has huido del combate. Pierdes 1 digicoin.")
+            time.sleep(2)
             return
         elif opcion == "pelear":
+            print("Empieza el combate")
             salir = False  # Salimos del bucle y continúa el combate
         else:
             print("Opción no válida. Por favor, escribe 'pelear' o 'huir'.")
@@ -118,30 +122,51 @@ def combate(jugador, enemigo):
 
 # Se generan los Digipymons del enemigo según la cantidad del jugador
     for _ in range(jugador.cantidad_digipymon):
-        digipymon_aleatorio = generar_digipymon_aletorio()
+        digipymon_aleatorio = generar_digipymon_aleatorio()
         enemigo.añadir_digipymon(digipymon_aleatorio)
 
-    
+    victorias = 0
+    derrotas = 0
 
 # Combate uno a uno entre los Digipymons del jugador y del enemigo
     for orden_combate in range(jugador.cantidad_digipymon):
         digipymon_jugador = jugador.lista_digipymon[orden_combate]
         digipymon_rival = enemigo.lista_digipymon[orden_combate]
-   
 
-        print(f"\Empieza el combate contra {digipymon_rival.nombre}")
+        print(f"\El enemigo lanza a {digipymon_rival.nombre}")
+        time.sleep(2)
 
-        # Decidir el resultado del combate
-        if digipymon_jugador.ataque > digipymon_rival.vida:
-            print(f"Has ganado el combate contra {digipymon_rival.nombre}")
-        elif digipymon_rival.ataque > digipymon_jugador.vida:
-            print(f"Has perdido el combate contra {digipymon_rival.nombre}")
-        elif digipymon_jugador.ataque > digipymon_rival.ataque:
-            print(f"Has ganado el combate contra {digipymon_rival.nombre}")
-        else:
-            print(f"Has perdido el combate contra {digipymon_rival.nombre}")
+        
+        # Combate uno a uno entre los Digipymons del jugador y del enemigo
+        for orden_combate in range(jugador.cantidad_digipymon):
+            digipymon_jugador = jugador.lista_digipymon[orden_combate]
+            digipymon_rival = enemigo.lista_digipymon[orden_combate]
+        # Decidir el resultado del combate y mira si tu digipymon tiene o no vida
+            print(f"\n{digipymon_jugador.nombre} vs {digipymon_rival.nombre}")
+            time.sleep(1)
 
-    print("\nEl combate ha terminado")
+            if digipymon_jugador.vida == 0:
+                print(f"{digipymon_jugador.nombre} no puede luchar... Tiene 0 de vida.")
+                derrotas += 1
+                time.sleep(1)
+
+            elif digipymon_jugador.ataque > digipymon_rival.ataque:
+                victorias += 1
+                daño = digipymon_rival.ataque
+                digipymon_jugador.vida -= daño
+                if digipymon_jugador.vida < 0:
+                    digipymon_jugador.vida = 0
+                print(f"¡Victoria! {digipymon_jugador.nombre} vence pero pierde {daño} de vida.")
+                time.sleep(2)
+
+            elif digipymon_rival.ataque >= digipymon_jugador.ataque:
+                derrotas += 1
+                daño = digipymon_rival.ataque - digipymon_jugador.ataque
+                digipymon_jugador.vida -= daño
+                if digipymon_jugador.vida < 0:
+                    digipymon_jugador.vida = 0
+                print(f"{digipymon_jugador.nombre} ha sido derrotado y pierde {daño} de vida.")
+                time.sleep(2)
 
 
 #Funcion tienda ()
