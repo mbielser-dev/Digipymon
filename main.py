@@ -148,22 +148,8 @@ def combate(jugador, enemigo):
                 jugador.digicoins = max(jugador.digicoins - perdida, 0)
                 print(f"\nHas perdido la batalla. Pierdes {perdida} digicoins")
     else:
-                print("\nLa batalla terminó en empate. No ganas ni pierdes digicoins")
-=======
-=======
->>>>>>> Stashed changes
-            print("Indica una opción válida")
-#Por hacer
-"""
-#Funcion donde empieza un combate
-def combate():
-    enemigo = ListaNombres.obtener_nombre_entrenador()
-    print("Vas a enfrentarte a: " + str(enemigo))
-    if enemigo 
-"""
->>>>>>> Stashed changes
-
-
+         print("\nLa batalla terminó en empate. No ganas ni pierdes digicoins")
+                
 #Funcion tienda para comprar cualquiero objeto si tienes dinero (funciona)
 def digishop(jugador : Jugador, inventario : Inventario):
     jugador.consultar_digicoins()
