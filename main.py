@@ -49,7 +49,7 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
                     print(f"Has capturado a {digipymon.nombre}")
                     jugador.añadir_digipymon(digipymon.nombre)
                     salir = True
-            elif inventario.objetos.get("Super digipyballs", 0) > 0:
+            elif inventario.objetos.get("Super digipyball", 0) > 0:
                 inventario.usar_objeto("Super digipyball")
                 if random.randint(100, 100) <= probabilidad_de_captura:
                     print(f"Has capturado a {digipymon.nombre}")
@@ -304,3 +304,4 @@ def main():
             salir_bucle = True
         else:
             print("Error, inserta una opción correcta")
+main()
