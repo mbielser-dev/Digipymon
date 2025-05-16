@@ -139,7 +139,7 @@ def combate(jugador, enemigo):
         digipymon_jugador = jugador.lista_digipymon[orden_combate]
         digipymon_rival = enemigo.lista_digipymon[orden_combate]
 
-        print(f"\El enemigo lanza a {digipymon_rival.nombre}")
+        print(f"\nEl enemigo lanza a {digipymon_rival.nombre}")
         time.sleep(2)
 
        # Decidir el resultado del combate y mira si tu digipymon tiene o no vida
@@ -169,17 +169,18 @@ def combate(jugador, enemigo):
                 print(f"{digipymon_jugador.nombre} ha sido derrotado y pierde {daño} de vida.")
                 time.sleep(2)
 
-             # Resultado final de la batalla
-        if victorias > derrotas:
+    # Resultado final de la batalla
+    if victorias > derrotas:
                 ganancia = victorias  # 1 digicoin por victoria
                 jugador.digicoins += ganancia
                 print(f"\n¡Has ganado la batalla! Obtienes {ganancia} digicoins.")
-        elif derrotas > victorias:
+    elif derrotas > victorias:
                 perdida = derrotas  # - 1 digicoin por derrota
                 jugador.digicoins = max(jugador.digicoins - perdida, 0)
                 print(f"\nHas perdido la batalla. Pierdes {perdida} digicoins.")
-        else:
+    else:
                 print("\nLa batalla terminó en empate. No ganas ni pierdes digicoins.")
+
 #Funcion tienda ()
 def digishop(jugador : Jugador, inventario : Inventario):
     print("Bienvenido a la digishop")
