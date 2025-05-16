@@ -62,7 +62,6 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
             print("Has huido")
             salir = True
         else:
-<<<<<<< Updated upstream
             ("Indica una opcion valida")
 
 # Función que genera un combate jugador vs enemigo
@@ -151,6 +150,8 @@ def combate(jugador, enemigo):
     else:
                 print("\nLa batalla terminó en empate. No ganas ni pierdes digicoins")
 =======
+=======
+>>>>>>> Stashed changes
             print("Indica una opción válida")
 #Por hacer
 """
