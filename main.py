@@ -43,21 +43,20 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
     while (salir == False):
         capturar_digipymon = int(input("Pulsa 1 para intentar capturarlo. Pulsa 2 para huir"))
         if capturar_digipymon == 1:
-            if inventario.objetos.get("Digipyball", 0) > 0:
+            if inventario.objetos.get("Super digipyball", 0) > 0:
+                inventario.usar_objeto("Super digipyball")
+                print(f"Has capturado a {digipymon.nombre} con una super digipyball")
+                jugador.añadir_digipymon(digipymon)
+                salir = True
+            elif inventario.objetos.get("Digipyball", 0) > 0:
                 inventario.usar_objeto("Digipyball")
                 if random.randint(1, 100) <= probabilidad_de_captura:
-                    print(f"Has capturado a {digipymon.nombre}")
-                    jugador.añadir_digipymon(digipymon.nombre)
-                    salir = True
-            elif inventario.objetos.get("Super digipyball", 0) > 0:
-                inventario.usar_objeto("Super digipyball")
-                if random.randint(100, 100) <= probabilidad_de_captura:
-                    print(f"Has capturado a {digipymon.nombre}")
-                    jugador.añadir_digipymon(digipymon.nombre)
+                    print(f"Has capturado a {digipymon.nombre} con una digipyball")
+                    jugador.añadir_digipymon(digipymon)
                     salir = True
                 else:
-                    print(f"No has podido conseguir capturar a {digipymon.nombre}")
-            else: 
+                    print(f"Has fallado y no has podido capturar a {digipymon.nombre}")
+            else:
                 print(f"No tienes digipyballs o super digipyballs para poder capturar a {digipymon.nombre}")
         elif capturar_digipymon == 2:
             print("Has huido")
@@ -150,7 +149,6 @@ def combate(jugador, enemigo):
                 print(f"\nHas perdido la batalla. Pierdes {perdida} digicoins")
     else:
                 print("\nLa batalla terminó en empate. No ganas ni pierdes digicoins")
-
 
 
 #Funcion tienda para comprar cualquiero objeto si tienes dinero (funciona)
