@@ -44,21 +44,25 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
         if capturar_digipymon == 1:
             if inventario.objetos.get("Digipyball", 0) > 0:
                 inventario.usar_objeto("Digipyball")
-            elif inventario.objetos.get("Super digipyball", 0) > 0:
+                if random.randint(1, 100) <= probabilidad_de_captura:
+                    print(f"Has capturado a {digipymon.nombre}")
+                    jugador.añadir_digipymon(digipymon.nombre)
+                    salir = True
+            elif inventario.objetos.get("Super digipyballs", 0) > 0:
                 inventario.usar_objeto("Super digipyball")
-            else:
-                print(f"No tienes digipyballs para poder capturar a {digipymon.nombre}")
-            if random.randint(1, 100) <= probabilidad_de_captura:
-                print(f"Has capturado a {digipymon.nombre}")
-                jugador.añadir_digipymon(digipymon)
-                salir = True
-            else:
-                print(f"No has conseguido capturar a {digipymon.nombre}")
+                if random.randint(100, 100) <= probabilidad_de_captura:
+                    print(f"Has capturado a {digipymon.nombre}")
+                    jugador.añadir_digipymon(digipymon.nombre)
+                    salir = True
+                else:
+                    print(f"No has podido conseguir capturar a {digipymon.nombre}")
+            else: 
+                print(f"No tienes digipyballs o super digipyballs para poder capturar a {digipymon.nombre}")
         elif capturar_digipymon == 2:
             print("Has huido")
             salir = True
         else:
-            print("Indica una opción válida")
+            ("Indica una opcion valida")
 
 #Por hacer
 """
@@ -129,7 +133,7 @@ def digishop(jugador : Jugador, inventario : Inventario):
 #Funcion de usar objeto (funciona)
 def usar_objeto(jugador: Jugador, inventario: Inventario):
     if inventario.objetos == {}:
-        print("Tu inventario está vacío")
+        print("No puedes usar un objeto porque tu inventario está vacío")
     else:
         consultar_inventario(inventario)
         usar_item = input("Que objeto quieres usar? ").strip()
@@ -141,10 +145,8 @@ def usar_objeto(jugador: Jugador, inventario: Inventario):
             else:
                 consultar_digipymon(jugador)
                 usar_digipymon = str(input("Elige un digipymon para asignarle un objeto ")).strip()
-                print(f"Vas a usar {usar_item} en {usar_digipymon}")
                 for digipymon in jugador.lista_digipymon:
                     if digipymon.nombre == usar_digipymon:
-                        print(f"{digipymon.nombre} ha usado el objeto {usar_item}")
                         if usar_item == "Pocion de vida":
                             digipymon.vida += 5
                             print(f"Has usado una {usar_item} en {usar_digipymon}")

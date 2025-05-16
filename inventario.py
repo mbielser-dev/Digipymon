@@ -40,6 +40,6 @@ class Inventario:
                 del self.objetos[objeto]
                 print(f"Has usado un {objeto} y ha sido eliminado del inventario")
             elif self.objetos[objeto] > 0:
-                print("Has usado un objeto, te quedan " + str(self.objetos[objeto]))
+                print(f"Usaste: {objeto} te quedan: " + str(self.objetos[objeto]))
         else:
             print("El inventario está vacío")
