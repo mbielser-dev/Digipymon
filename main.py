@@ -6,7 +6,7 @@ from enemigo import Enemigo
 from jugador import Jugador
 from inventario import Inventario
 #Versión preAlfa 0.30
-#Función para generar digipymons aleatorios
+#Función para generar un digipymon con atributos aleatorios
 def generar_digipymon_aleatorio():
     lista_nombre = ListaNombres() #Iniciamos la clase ListaNombre en el variable lista_nombre
     nombre = lista_nombre.obtener_nombre_digipymon() #Pillamos un nombre de la clase lista_nombre y se lo añadimos a la variable nombre
@@ -164,7 +164,7 @@ def combate(jugador, enemigo):
     else:
          print("\nLa batalla terminó en empate. No ganas ni pierdes digicoins")
                 
-#Funcion tienda para comprar cualquiero objeto si tienes dinero (funciona)
+#Funcion tienda para comprar cualquiero objeto si tienes dinero
 def digishop(jugador : Jugador, inventario : Inventario):
     print("")
     print("Bienvenido a la digishop")
@@ -222,21 +222,25 @@ def digishop(jugador : Jugador, inventario : Inventario):
         else:
             print("No tienes un duro o no has introducido una opcion correcta")
 
-#Funcion de usar objeto (funciona)
+#Funcion de usar objeto
 def usar_objeto(jugador: Jugador, inventario: Inventario):
-    if inventario.objetos == {}:
+    if inventario.objetos == {}: #Si el inventario no tiene nada (está vacío) lo mostramos por pantalla
         print("No puedes usar un objeto porque tu inventario está vacío")
     else:
+        #Consultamos nuestro inventario llamando a la función antes creada y le preguntamos al jugador que objeto queremos usar
         consultar_inventario(inventario)
         usar_item = input("Que objeto quieres usar? ").strip()
         if usar_item not in inventario.objetos:
-            print("Este objeto no está en tu inventario")
+            print("Este objeto no está en tu inventario") #Si pones un objeto que no tienes, te muestra el mensaje
         else:
+            #Aqui decimos que no se pueden usar objetos de captura (las digipyballs y las Super digipyballs)
             if usar_item in ["Digipyball", "Super digipyball"]:
                 print("No puedes usar una digipyball")
             else:
+                #Consultamos los digipymons que tengamos llamando a la función antes creada y le preguntamos al jugador a que digipymon le vamos a usar el objeto
                 consultar_digipymon(jugador)
                 usar_digipymon = str(input("Elige un digipymon para asignarle un objeto ")).strip()
+                #Solo se pueden usar objetos de mejora de curación o daño a los digipymons que haya en el equipo
                 for digipymon in jugador.lista_digipymon:
                     if digipymon.nombre == usar_digipymon:
                         if usar_item == "Pocion de vida":
