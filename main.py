@@ -33,9 +33,10 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
     if jugador.cantidad_digipymon >= 6:
         print("Espacio insuficiente")
         return None
-    
+    print("\nTe adentras en el bosque místico de Luminara, donde se dice que criaturas únicas habitan entre los árboles...")
+    time.sleep(1)
     digipymon = generar_digipymon_aleatorio()
-    print(f"Has encontrado un {digipymon.nombre}")
+    print(f"De repente, un {digipymon.nombre} salvaje aparece frente a ti")
     probabilidad_de_captura = 100 - (digipymon.nivel * 10)
     print(f"La probabilidad de captura de este digipymon es del {probabilidad_de_captura}%")
     
@@ -50,22 +51,27 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
                 salir = True
             elif inventario.objetos.get("Digipyball", 0) > 0:
                 inventario.usar_objeto("Digipyball")
+                print("Lanzas una Digipyball con precisión...")
+                time.sleep = (1)
                 if random.randint(1, 100) <= probabilidad_de_captura:
                     print(f"Has capturado a {digipymon.nombre}")
-                    jugador.añadir_digipymon(digipymon.nombre)
+                    jugador.añadir_digipymon(digipymon)
                     salir = True
             elif inventario.objetos.get("Super digipyball", 0) > 0:
                 inventario.usar_objeto("Super digipyball")
+                print("Lanzas una Super digipyball, brillante y poderosa...")
+                time.sleep = (1)
                 if random.randint(100, 100) <= probabilidad_de_captura:
                     print(f"Has capturado a {digipymon.nombre}")
-                    jugador.añadir_digipymon(digipymon.nombre)
+                    jugador.añadir_digipymon(digipymon)
                     salir = True
                 else:
                     print(f"Has fallado y no has podido capturar a {digipymon.nombre}")
             else:
                 print(f"No tienes digipyballs o super digipyballs para poder capturar a {digipymon.nombre}")
         elif capturar_digipymon == 2:
-            print("Has huido")
+            time.sleep = (2)
+            print("Has huido sin problemas")
             salir = True
         else:
             ("Indica una opcion valida")
@@ -75,13 +81,13 @@ def combate(jugador, enemigo):
 # Generamos un nombre aleatorio para el enemigo
     nombre_enemigo = ListaNombres().obtener_nombre_entrenador()
     enemigo.nombre = nombre_enemigo
-    print("\nHa empezado un combate contra " + nombre_enemigo)
+    print(f"\nUn entrenador llamado {nombre_enemigo} te desafía a un combate")
     time.sleep(2)
 
  # Comprobamos si todos los digipymons del jugador están sin vida
     todos_sin_vida = all(digipymon.vida == 0 for digipymon in jugador.lista_digipymon)
     if todos_sin_vida:
-        print("Todos tus Digipymons están debilitados... No puedes combatir")
+        print("Todos tus Digipymons están debilitados... No puedes combatir. Necesitas descansar y curarlos")
         time.sleep(2)
         return
     salir = True
@@ -91,7 +97,7 @@ def combate(jugador, enemigo):
 
         if opcion == "huir":
             jugador.digicoins = max(jugador.digicoins - 1, 0)
-            print("Has huido del combate. Pierdes 1 digicoin")
+            print("Decides huir para salvarte esta vez. Pierdes 1 digicoin por la vergüenza")
             time.sleep(2)
             return
         elif opcion == "pelear":
@@ -280,8 +286,16 @@ def main():
     nombre_enemigo = ListaNombres().obtener_nombre_entrenador()
     enemigo = Enemigo(nombre_enemigo)
     inventario = Inventario()
-    print("Bienvenido a este maravilloso juego " + str(nombre))
-    print("Lore... si o no")
+    print("\nHas despertado en la pacífica Región Luminara, un mundo lleno de aventuras y misterios por descubrir")
+    time.sleep(1)
+    print(f"Tu nombre es {nombre}, un joven entrenador decidido a convertirse en leyenda")
+    time.sleep(1)
+    print("En esta tierra, los Digipymons y los entrenadores se unen para enfrentar grandes desafíos")
+    time.sleep(1)
+    print("Prepárate para tu viaje, que apenas comienza...")
+    time.sleep(1)
+    print("Bienvenido a esta maravillosa región " + str(nombre))
+    time.sleep (2)
     print("Este va a ser tu compañero en esta aventura")
     generar = generar_digipymon_aleatorio()
     print(generar)
