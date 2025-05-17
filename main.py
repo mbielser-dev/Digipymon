@@ -51,8 +51,14 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
             elif inventario.objetos.get("Digipyball", 0) > 0:
                 inventario.usar_objeto("Digipyball")
                 if random.randint(1, 100) <= probabilidad_de_captura:
-                    print(f"Has capturado a {digipymon.nombre} con una digipyball")
-                    jugador.añadir_digipymon(digipymon)
+                    print(f"Has capturado a {digipymon.nombre}")
+                    jugador.añadir_digipymon(digipymon.nombre)
+                    salir = True
+            elif inventario.objetos.get("Super digipyball", 0) > 0:
+                inventario.usar_objeto("Super digipyball")
+                if random.randint(100, 100) <= probabilidad_de_captura:
+                    print(f"Has capturado a {digipymon.nombre}")
+                    jugador.añadir_digipymon(digipymon.nombre)
                     salir = True
                 else:
                     print(f"Has fallado y no has podido capturar a {digipymon.nombre}")
@@ -94,6 +100,9 @@ def combate(jugador, enemigo):
         else:
             print("Opción no válida. Por favor, escribe 'pelear' o 'huir'")
 
+# Reiniciar lista y contador de digipymons del enemigo
+    enemigo.lista_digipymons = []
+    enemigo.cantidad_digipymon = 0
 
 # Se generan los Digipymons del enemigo según la cantidad del jugador
     for _ in range(jugador.cantidad_digipymon):
@@ -106,7 +115,7 @@ def combate(jugador, enemigo):
 # Combate uno a uno entre los Digipymons del jugador y del enemigo
     for orden_combate in range(jugador.cantidad_digipymon):
         digipymon_jugador = jugador.lista_digipymon[orden_combate]
-        digipymon_rival = enemigo.lista_digipymon[orden_combate]
+        digipymon_rival = enemigo.lista_digipymons[orden_combate]
 
         print(f"\nEl enemigo lanza a {digipymon_rival.nombre}")
         time.sleep(2)
@@ -262,18 +271,22 @@ def consultar_inventario(inventario: Inventario):
             print("\nTu inventario está vacío.")
 
 
-#Funcion main donde ejecuta el codigo (por pulir)
+#Funcion main donde ejecuta el codigo
 def main():
     print("Bienvenido al juego de digipymon")
     print("Introduce tu nombre de jugador")
     nombre = str(input())
     jugador = Jugador(nombre)
+    nombre_enemigo = ListaNombres().obtener_nombre_entrenador()
+    enemigo = Enemigo(nombre_enemigo)
     inventario = Inventario()
     print("Bienvenido a este maravilloso juego " + str(nombre))
     print("Lore... si o no")
     print("Este va a ser tu compañero en esta aventura")
     generar = generar_digipymon_aleatorio()
     print(generar)
+    jugador.añadir_digipymon(generar)
+    
     #Empieza el bucle del juego
     salir_bucle = False
     while(salir_bucle == False):
@@ -283,6 +296,7 @@ def main():
             buscar_digipymon(jugador, inventario)
         elif opcion == 2:
             #Funcion combate
+            combate(jugador, enemigo)
             menu()
         elif opcion == 3:
             #Funcion digishop

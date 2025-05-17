@@ -18,9 +18,9 @@ class ListaNombres:
             "Trikor", "Larvitaron", "Torchigon", "Mudkipon", "Surskiton"
         ]
         self.lista_nombres_entrenadores = [
-            "Marcos", "Manu", "Enoc", "David", "Ines", "Oliver", "Robb",
+            "Lucía", "Manu", "Enoc", "David", "Ines", "Oliver", "Robb",
             "Daniel", "Fran", "Carlota", "Javi", "Luis", "Lamine Yamal",
-            "Lucía", "Martín", "Pablo", "Ana", "Cristina", "José", "Raúl"
+            "Marcos", "Martín", "Pablo", "Ana", "Cristina", "José", "Raúl"
         ]
 
     def obtener_nombre_digipymon(self):
