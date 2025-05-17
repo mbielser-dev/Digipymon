@@ -5,19 +5,21 @@ from lista_nombres import ListaNombres
 from enemigo import Enemigo
 from jugador import Jugador
 from inventario import Inventario
-#Version preAlfa 0.29
-#Funcion para generar digipymons aleatorios (funciona)
+#Versión preAlfa 0.30
+#Función para generar digipymons aleatorios
 def generar_digipymon_aleatorio():
-    lista_nombre = ListaNombres()
-    nombre = lista_nombre.obtener_nombre_digipymon()
-    vida_aleatoria = random.randint(10, 20)
-    ataque_aleatorio = random.randint(1, 10)
-    nivel_aleatorio = random.randint(1, 3)
-    tipo_aleatorio = random.choice(["fuego", "agua", "planta"])
+    lista_nombre = ListaNombres() #Iniciamos la clase ListaNombre en el variable lista_nombre
+    nombre = lista_nombre.obtener_nombre_digipymon() #Pillamos un nombre de la clase lista_nombre y se lo añadimos a la variable nombre
+    vida_aleatoria = random.randint(10, 20) #Asignamos la vida aleatoriamente de 10 a 20 de nuestro digipymon
+    ataque_aleatorio = random.randint(1, 10) #Lo mismo pero con el ataque
+    nivel_aleatorio = random.randint(1, 3) #Lo mismo pero con el nivel
+    tipo_aleatorio = random.choice(["fuego", "agua", "planta"]) #Lo mismo pero ahora con el tipo
 
+    #Le asignamos en la variable digipymon_aleatorio todas las variables antes creadas de la clase Digipymon
     digipymon_aleatorio = Digipymon(nombre, vida_aleatoria, ataque_aleatorio, tipo_aleatorio, nivel_aleatorio)
     return digipymon_aleatorio
-#Función menú que imprime el juego(funciona)
+
+#Función menú que imprime el juego
 def menu():
     print("-----Menú-----")
     print("Pulsa 1 para buscar un Digipymon")
@@ -28,40 +30,37 @@ def menu():
     print("Pulsa 6 para consultar digipymons")
     print("Pulsa 7 para salir del juego")
 
-#Funcion buscar_digipymon (funciona)
+#Función buscar_digipymon que nos permite capturar a un digipymon dependiendo de si tenemos digipyballs o suerte con el porcentaje
 def buscar_digipymon(jugador: Jugador, inventario: Inventario):
-    if jugador.cantidad_digipymon >= 6:
+    if jugador.cantidad_digipymon >= 6: #Si el jugador tiene mas de 6 digipymons, no le dejamos seguir con la busqueda
         print("Espacio insuficiente")
         return None
     print("\nTe adentras en el bosque místico de Luminara, donde se dice que criaturas únicas habitan entre los árboles...")
     time.sleep(1)
-    digipymon = generar_digipymon_aleatorio()
+    digipymon = generar_digipymon_aleatorio() #Llamamos a la funcion antes creada y se la asignamos a la variable digipymon para que nos genere un digipymon
     print(f"De repente, un {digipymon.nombre} salvaje aparece frente a ti")
-    probabilidad_de_captura = 100 - (digipymon.nivel * 10)
+    probabilidad_de_captura = 100 - (digipymon.nivel * 10) #Calculamos la probabilidad de captura y se la enseñamos
     print(f"La probabilidad de captura de este digipymon es del {probabilidad_de_captura}%")
     
+    #Creamos un bucle por si quiere capturar o huir
     salir = False
     while (salir == False):
         capturar_digipymon = int(input("Pulsa 1 para intentar capturarlo. Pulsa 2 para huir"))
         if capturar_digipymon == 1:
+            #Aqui usamos una Super digipyball que tiene que tener antes comprada en la tienda y que este en el inventario para que la use (la Super digipyball tiene un 100% de probabilidad de captura)
             if inventario.objetos.get("Super digipyball", 0) > 0:
                 inventario.usar_objeto("Super digipyball")
-                print(f"Has capturado a {digipymon.nombre} con una super digipyball")
+                print("Lanzas una Super digipyball brillante y poderosa...")
+                time.sleep(1)
+                print(f"Has capturado a {digipymon.nombre}")
                 jugador.añadir_digipymon(digipymon)
                 salir = True
+            #Hacemos lo mismo que con la Super digipyball pero esta vez con una digipyball normal y le asignamos una probabilidad de captura
             elif inventario.objetos.get("Digipyball", 0) > 0:
                 inventario.usar_objeto("Digipyball")
                 print("Lanzas una Digipyball con precisión...")
                 time.sleep = (1)
                 if random.randint(1, 100) <= probabilidad_de_captura:
-                    print(f"Has capturado a {digipymon.nombre}")
-                    jugador.añadir_digipymon(digipymon)
-                    salir = True
-            elif inventario.objetos.get("Super digipyball", 0) > 0:
-                inventario.usar_objeto("Super digipyball")
-                print("Lanzas una Super digipyball, brillante y poderosa...")
-                time.sleep = (1)
-                if random.randint(100, 100) <= probabilidad_de_captura:
                     print(f"Has capturado a {digipymon.nombre}")
                     jugador.añadir_digipymon(digipymon)
                     salir = True
@@ -76,7 +75,7 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
         else:
             ("Indica una opcion valida")
 
-# Función que genera un combate jugador vs enemigo
+# Función que genera un combate jugador vs enemigo (entrenador)
 def combate(jugador, enemigo):
 # Generamos un nombre aleatorio para el enemigo
     nombre_enemigo = ListaNombres().obtener_nombre_entrenador()
@@ -93,7 +92,7 @@ def combate(jugador, enemigo):
     salir = True
     
     while salir:
-        opcion = input("¿Quieres 'pelear' o 'huir'? Escribe tu elección: ")
+        opcion = input("¿Quieres pelear o huir? Escribe tu elección: ")
 
         if opcion == "huir":
             jugador.digicoins = max(jugador.digicoins - 1, 0)
@@ -167,18 +166,20 @@ def combate(jugador, enemigo):
                 
 #Funcion tienda para comprar cualquiero objeto si tienes dinero (funciona)
 def digishop(jugador : Jugador, inventario : Inventario):
-    jugador.consultar_digicoins()
     print("")
-    print("Bienvenido a la digishop") 
+    print("Bienvenido a la digishop")
+    jugador.consultar_digicoins()
+    time.sleep(1) 
     print("¿Qué desea?")
+    time.sleep(1)
     print("---objetos comunes---")
     print("1. Digipyballs: 5 digicoins -> Con este objeto podrás capturar a los digipymons que te vayas encontrando en tu aventura")
     print("2. Pocion de vida: 5 digicoins -> Con este objeto podrás curarte 5 puntos de vida")
-    print("3. Anabolizante: 10 digicoins -> Con este objeto aumentara tu daño de ataque en 5 puntos")
+    print("3. Anabolizante: 10 digicoins -> Con este objeto tu daño de ataque aumentará en 5 puntos")
     print("---Objetos míticos---")
     print("4. Super digipyball: 10 digicoins -> Con este objeto podrás capturar a CUALQUIER digipymon, da igual el nivel")
     print("5. Semilla del ermitaño: 15 digicoins -> Con este objeto podrás curarte 20 puntos de vida")
-    print("6. Puño de furia: 30 digicoins -> Con este objeto tu daño de ayaque en 20 puntos")
+    print("6. Puño de furia: 30 digicoins -> Con este objeto tu daño de ataque aumentará en 20 puntos")
     print("7. para salir de la tienda")
 
     #Bucle en la tienda para comprar objetos, que te resta el dinero y te comprueba el dinero que tienes una vez añadido el objeto a tu inventario
@@ -195,9 +196,9 @@ def digishop(jugador : Jugador, inventario : Inventario):
             jugador.digicoins -= 5
             inventario.añadir_objeto("Pocion de vida", 1)
             jugador.consultar_digicoins()
-        elif opcion_compra == 3 and jugador.digicoins >= 5:
+        elif opcion_compra == 3 and jugador.digicoins >= 10:
             print("Has comprado un anabolizante")
-            jugador.digicoins -= 5
+            jugador.digicoins -= 10
             inventario.añadir_objeto("Anabolizante", 1)
             jugador.consultar_digicoins()
         elif opcion_compra == 4 and jugador.digicoins >= 10:
@@ -210,9 +211,9 @@ def digishop(jugador : Jugador, inventario : Inventario):
             jugador.digicoins -= 15
             inventario.añadir_objeto("Semilla del ermitaño", 1)
             jugador.consultar_digicoins()
-        elif opcion_compra == 6:
+        elif opcion_compra == 6 and jugador.digicoins >= 30:
             print("Has comprado un puño de furia")
-            jugador.digicoins -= 20
+            jugador.digicoins -= 30
             inventario.añadir_objeto("Puño de furia", 1)
             jugador.consultar_digicoins()
         elif opcion_compra == 7:
@@ -254,10 +255,10 @@ def usar_objeto(jugador: Jugador, inventario: Inventario):
                             digipymon.ataque += 20
                             print(f"Has usado un {usar_item} en {usar_digipymon}")
                             print(f"Daño de ataque: {digipymon.ataque}")
-
+                    else:
+                         print("Este digipymon no existe")
 
 #Funcion para consultar tus digipymons
-#Detalles a pulir: Cuando tu generas el digipymon aleatorio al principio, no aparece aqui
 def consultar_digipymon(jugador: Jugador):
         if jugador.lista_digipymon:  
             print("\nTus Digipymons:")
@@ -265,7 +266,6 @@ def consultar_digipymon(jugador: Jugador):
                 print(digipymon)
         else:
             print("\nAún no tienes Digipymons.")
-
 
 #Funcion para consultar inventario (funciona)
 def consultar_inventario(inventario: Inventario):
@@ -275,7 +275,6 @@ def consultar_inventario(inventario: Inventario):
                 print(f"{nombre}: {cantidad}")
         else:
             print("\nTu inventario está vacío.")
-
 
 #Funcion main donde ejecuta el codigo
 def main():
@@ -307,6 +306,7 @@ def main():
         menu()
         opcion = int(input("Elige una opción: "))
         if opcion == 1:
+            #Funcion buscar un digipymon
             buscar_digipymon(jugador, inventario)
         elif opcion == 2:
             #Funcion combate
@@ -315,7 +315,7 @@ def main():
             #Funcion digishop
             digishop(jugador, inventario)
         elif opcion == 4:
-            #Funcion usar objeto
+            #Funcion usar un objeto
             usar_objeto(jugador, inventario)
         elif opcion == 5:
             #Funcion para consultar inventario
