@@ -297,7 +297,6 @@ def main():
         elif opcion == 2:
             #Funcion combate
             combate(jugador, enemigo)
-            menu()
         elif opcion == 3:
             #Funcion digishop
             digishop(jugador, inventario)
