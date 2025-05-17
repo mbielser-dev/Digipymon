@@ -45,7 +45,7 @@ def buscar_digipymon(jugador: Jugador, inventario: Inventario):
     #Creamos un bucle por si quiere capturar o huir
     salir = False
     while (salir == False):
-        capturar_digipymon = int(input("Pulsa 1 para intentar capturarlo. Pulsa 2 para huir"))
+        capturar_digipymon = int(input("Pulsa 1 para intentar capturarlo. Pulsa 2 para huir "))
         if capturar_digipymon == 1:
             #Aqui usamos una Super digipyball que tiene que tener antes comprada en la tienda y que este en el inventario para que la use (la Super digipyball tiene un 100% de probabilidad de captura)
             if inventario.objetos.get("Super digipyball", 0) > 0:
@@ -169,7 +169,6 @@ def digishop(jugador : Jugador, inventario : Inventario):
     print("")
     print("Bienvenido a la digishop")
     jugador.consultar_digicoins()
-    time.sleep(1) 
     print("¿Qué desea?")
     time.sleep(1)
     print("---objetos comunes---")
@@ -185,7 +184,7 @@ def digishop(jugador : Jugador, inventario : Inventario):
     #Bucle en la tienda para comprar objetos, que te resta el dinero y te comprueba el dinero que tienes una vez añadido el objeto a tu inventario
     salir_tienda = False
     while(salir_tienda == False):
-        opcion_compra = int(input("Elige una opcion"))
+        opcion_compra = int(input("Elige una opcion "))
         if opcion_compra == 1 and jugador.digicoins >= 5:
             print("Has comprado un digipyball")
             jugador.digicoins -= 5
