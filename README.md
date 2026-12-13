@@ -21,5 +21,4 @@ Estructura del proyecto:
 
 Cómo ejecutarlo:
 1. Clona el repositorio:
-   ```bash
-git clone https://github.com/mbielser-dev/Digipymon.git
+   ```bash git clone https://github.com/mbielser-dev/Digipymon.git
