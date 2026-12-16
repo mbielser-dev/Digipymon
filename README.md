@@ -3,7 +3,7 @@ Digipymon
 Videojuego de rol, captura de criaturas y combate por turnos en consola desarrollado en **Python**, aplicando Programación Orientada a Objetos (POO) y arquitectura modular. Proyecto final de programación del primer curso de **Desarrollo de Aplicaciones Multiplataforma (DAM)**.
 
 Características del juego:
-- Exploración y captura (`Región Luminara`): Búsqueda de criaturas salvajes con atributos y tipos elementales aleatorios (*fuego*, *agua*, *planta*) y probabilidad de captura dinámica según su nivel. Equipo máximo de 6 *Digipymon*.
+- Exploración y captura: Búsqueda de criaturas salvajes (digipymons) con atributos y tipos elementales aleatorios (*fuego*, *agua*, *planta*) y probabilidad de captura dinámica según su nivel. Equipo máximo de 6 *Digipymon*.
 - Combate por turnos contra entrenadores: Enfrentamientos 1 contra 1 frente a rivales generados dinámicamente, con cálculo de daño en función del ataque y recompensas o penalizaciones en *digicoins*.
 - Tienda (`Digishop`) e inventario: Economía interna basada en *digicoins* para adquirir objetos comunes y míticos:
   - Captura: `Digipyball` (probabilidad según nivel) y `Super digipyball` (100 % de captura).
